@@ -92,6 +92,8 @@
   (check-equal? 4 (visible-width "中文"))
   (check-equal? 2 (visible-width "😀"))
   (check-equal? 2 (visible-width "🫠"))
+  (check-equal? 2 (visible-width "⚠\xFE0F;"))
+  (check-equal? 4 (visible-width "❤\xFE0F;✔\xFE0F;"))
   (check-equal? 1 (visible-width "e\x301;"))
   (check-equal? 1 (visible-width "✔"))
   (check-equal? 1 (visible-width "⠋"))
@@ -126,7 +128,7 @@
 
 (test "a cut text is never wider than the width"
   (let ([texts (list "hello world" "中文字符串中文" "😀a😀b😀c" "e\x301;x\x301;中y" (esc 'e "[1m中" 'e "[0m文字")
-                     "Ａｂｃ" "⠋ building ✔ done…" "🫠🫠🫠")])
+                     "Ａｂｃ" "⠋ building ✔ done…" "🫠🫠🫠" "⚠\xFE0F; deprecated ⚠\xFE0F;")])
     (for-each
       (lambda (text)
         (do ([width 0 (+ width 1)]) ((> width 16))

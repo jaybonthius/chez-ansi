@@ -312,6 +312,10 @@
         [(fx< n 32) 0]
         [(fx< n 127) 1]
         [(fx< n 160) 0]
+        ;; A terminal that clusters graphemes draws a character followed by
+        ;; VS16 two columns wide; counting the selector itself keeps the sum
+        ;; from falling short there, and only cuts early elsewhere.
+        [(fx= n #xFE0F) 1]
         [(char-set:zero-width? n) 0]
         [(char-set:full-width? n) 2]
         ;; The table is built from Unicode 13; pictographs added since are

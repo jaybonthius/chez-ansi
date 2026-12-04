@@ -34,7 +34,7 @@ Terminal output for threaded Chez Scheme 10.4.1 on Linux and macOS: what a strea
 | `(strip-sequences text)` | `text` without its CSI, OSC and other escape sequences; control characters are kept |
 | `(truncate-to-width text width ellipsis)` | `text` when it fits; otherwise as much as fits with `ellipsis` after it (or without it, when it alone is wider than `width`), sequences kept, and an SGR or link left open closed. The result is never wider than `width` |
 
-East Asian ambiguous characters count one column, as most terminals outside East Asian locales draw them. A newer character the width table does not know counts one column, except pictographs from U+1F000 to U+1FAFF, which count two.
+East Asian ambiguous characters count one column, as most terminals outside East Asian locales draw them. Every character from U+1F000 to U+1FAFF counts two columns, including pictographs newer than the width table and some a terminal draws in one, and the emoji presentation selector U+FE0F counts one, since a terminal that clusters graphemes draws the character before it two columns wide: a width may run over what a terminal draws, never under.
 
 ## Upstream
 
