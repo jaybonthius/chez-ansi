@@ -149,8 +149,6 @@
                (and (fixnum? n) (fx> n 0) n))
              80))]))
 
-  ;; Styles
-
   (define-record-type rgb
     (nongenerative) (sealed #t)
     (fields red green blue)
@@ -296,8 +294,6 @@
         (string-append "\x1b;]2;" title "\x1b;\\")
         ""))
 
-  ;; Control sequences
-
   (define (cursor-up n)
     (unless (and (fixnum? n) (fx>= n 0)) (assertion-violation 'cursor-up "not a count" n))
     (if (fx= n 0) "" (format "\x1b;[~dA" n)))
@@ -305,8 +301,6 @@
   (define erase-line (string->immutable-string "\x1b;[2K"))
   (define erase-below (string->immutable-string "\x1b;[J"))
   (define carriage-return (string->immutable-string "\r"))
-
-  ;; Measuring
 
   (include "ansi/width.scm")
 
