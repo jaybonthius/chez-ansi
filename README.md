@@ -31,6 +31,7 @@ Terminal output for threaded Chez Scheme 10.4.1 on Linux and macOS: what a strea
 | `(window-title caps title)` | an OSC 2 title on an interactive stream, else `""` |
 | `(cursor-up n)`, `erase-line`, `erase-below`, `carriage-return` | `ESC [ n A` (empty for 0), `ESC [ 2K`, `ESC [ J` and `\r` |
 | `(visible-width text)` | the columns `text` takes, skipping CSI (`ESC [` to a final byte) and OSC (`ESC ]` to BEL or `ESC \`) sequences. Combining marks and control characters take none, East Asian wide and full-width characters and pictographs two |
+| `(strip-sequences text)` | `text` without its CSI, OSC and other escape sequences; control characters are kept |
 | `(truncate-to-width text width ellipsis)` | `text` when it fits; otherwise as much as fits with `ellipsis` after it (or without it, when it alone is wider than `width`), sequences kept, and an SGR or link left open closed. The result is never wider than `width` |
 
 East Asian ambiguous characters count one column, as most terminals outside East Asian locales draw them. A newer character the width table does not know counts one column, except pictographs from U+1F000 to U+1FAFF, which count two.

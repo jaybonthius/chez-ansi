@@ -15,7 +15,7 @@
     cursor-up erase-line erase-below carriage-return
 
     ;; Measuring
-    visible-width truncate-to-width)
+    visible-width truncate-to-width strip-sequences)
   (import (chezscheme))
 
   (define-enumeration color-depth (none ansi16 ansi256 truecolor) color-depths)
@@ -354,6 +354,20 @@
           [(fx= i n) width]
           [(char=? (string-ref text i) #\esc) (loop (escape-end text i n) width)]
           [else (loop (fx+ i 1) (fx+ width (char-width (string-ref text i))))]))))
+
+  (define (strip-sequences text)
+    (unless (string? text) (assertion-violation 'strip-sequences "not a string" text))
+    (let ([n (string-length text)])
+      (let-values ([(out take) (open-string-output-port)])
+        (let loop ([i 0] [start 0])
+          (cond
+            [(fx= i n)
+             (put-string out text start (fx- n start))
+             (take)]
+            [(char=? (string-ref text i) #\esc)
+             (put-string out text start (fx- i start))
+             (let ([end (escape-end text i n)]) (loop end end))]
+            [else (loop (fx+ i 1) start)])))))
 
   (define (sgr-open-after text start end open?)
     (if (and (fx>= (fx- end start) 3)

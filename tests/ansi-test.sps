@@ -115,6 +115,15 @@
   (check-equal? (esc 'e "]8;;u" 'e "\\lin…" 'e "]8;;" 'e "\\")
     (truncate-to-width (esc 'e "]8;;u" 'e "\\link text" 'e "]8;;" 'e "\\") 4 "…")))
 
+(test "strip-sequences removes CSI, OSC and two-byte escape sequences and keeps the text"
+  (check-equal? "error: x" (strip-sequences (esc 'e "[1;31merror" 'e "[0m: x")))
+  (check-equal? "site" (strip-sequences (esc 'e "]8;;https://example.com" 'e "\\site" 'e "]8;;\x7;")))
+  (check-equal? "ab" (strip-sequences (esc "a" 'e "7b")))
+  (check-equal? "up" (strip-sequences (esc "up" 'e "[2A" 'e "[K")))
+  (check-equal? "tab\tstays" (strip-sequences "tab\tstays"))
+  (check-equal? "" (strip-sequences (esc 'e "[")))
+  (check (assertion-violation? (raised (strip-sequences 'x)))))
+
 (test "a cut text is never wider than the width"
   (let ([texts (list "hello world" "中文字符串中文" "😀a😀b😀c" "e\x301;x\x301;中y" (esc 'e "[1m中" 'e "[0m文字")
                      "Ａｂｃ" "⠋ building ✔ done…" "🫠🫠🫠")])
